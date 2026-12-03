@@ -10,7 +10,7 @@ vendors:
       - https://code.claude.com/docs/en/settings
       - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
   gemini-cli:
-    files: [tool/install.dart]
+    files: [tool/install.dart, settings/gemini.json]
     sources:
       - https://geminicli.com/docs/cli/gemini-md/
       - https://geminicli.com/docs/cli/skills/

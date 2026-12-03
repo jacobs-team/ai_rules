@@ -69,6 +69,8 @@ const generatedFileFoldersFromHome = [
   '.cursor/rules',
 ];
 
+const codexFallbackFilenames = ['CLAUDE.md', 'GEMINI.md'];
+
 /// Files left by other setups that load the rules twice or shadow them.
 const conflictingFilesFromHome = {
   '.grok/AGENTS.md':
@@ -130,6 +132,8 @@ void install() {
 
   mergeSettings('settings/claude.json', '.claude/settings.json');
   mergeSettings('settings/copilot.json', '.copilot/settings.json');
+  mergeSettings('settings/gemini.json', '.gemini/settings.json');
+  mergeCodexFallbackFilenames('.codex/config.toml');
 
   for (final MapEntry(key: pathFromHome, value: reason)
       in conflictingFilesFromHome.entries) {
@@ -175,8 +179,9 @@ void uninstall() {
   }
 
   print(
-    'Settings merged into ~/.claude/settings.json and '
-    '~/.copilot/settings.json were left as they are.',
+    'Settings merged into ~/.claude/settings.json, '
+    '~/.copilot/settings.json, ~/.gemini/settings.json, '
+    'and ~/.codex/config.toml were left as they are.',
   );
 }
 
@@ -518,6 +523,107 @@ Map<String, dynamic> deepMerge(
     merged[key] = bothAreMaps ? deepMerge(baseValue, value) : value;
   }
   return merged;
+}
+
+/// Ensures Codex's top-level `project_doc_fallback_filenames` includes every
+/// entry in [codexFallbackFilenames], preserving all other TOML keys,
+/// comments, and table sections.
+void mergeCodexFallbackFilenames(String configPathFromHome) {
+  final configPath = '$homePath/$configPathFromHome';
+  final configFile = File(configPath);
+  final currentContent = configFile.existsSync()
+      ? configFile.readAsStringSync()
+      : '';
+  final lines = const LineSplitter().convert(currentContent);
+
+  var firstTableIndex = lines.length;
+  for (var i = 0; i < lines.length; i++) {
+    if (lines[i].trimLeft().startsWith('[')) {
+      firstTableIndex = i;
+      break;
+    }
+  }
+
+  final keyPattern = RegExp(r'^project_doc_fallback_filenames\s*=\s*(.*)$');
+  int? existingLineIndex;
+  String? existingRawValue;
+  for (var i = 0; i < firstTableIndex; i++) {
+    final match = keyPattern.firstMatch(lines[i].trimLeft());
+    if (match != null) {
+      existingLineIndex = i;
+      existingRawValue = match.group(1)!.trim();
+      break;
+    }
+  }
+
+  final updatedLines = [...lines];
+  if (existingLineIndex != null) {
+    final arrayMatch = RegExp(
+      r'^\[([^\]]*)\](\s*#.*)?$',
+    ).firstMatch(existingRawValue!);
+    if (arrayMatch == null) {
+      warn(
+        '$configPath has a custom project_doc_fallback_filenames entry; '
+        'left it alone. Include: ${codexFallbackFilenames.join(', ')}.',
+      );
+      return;
+    }
+
+    final insideBrackets = arrayMatch.group(1)!;
+    final trailingComment = arrayMatch.group(2) ?? '';
+    final existingNames = <String>[];
+    for (final itemMatch in RegExp(
+      '"([^"]*)"|\'([^\']*)\'',
+    ).allMatches(insideBrackets)) {
+      existingNames.add(itemMatch.group(1) ?? itemMatch.group(2)!);
+    }
+    if (insideBrackets.trim().isNotEmpty && existingNames.isEmpty) {
+      warn(
+        '$configPath has an unrecognized project_doc_fallback_filenames '
+        'value; left it alone.',
+      );
+      return;
+    }
+
+    final missingNames = [
+      for (final filename in codexFallbackFilenames)
+        if (!existingNames.contains(filename)) filename,
+    ];
+    if (missingNames.isEmpty) return;
+
+    final mergedNames = [...existingNames, ...missingNames];
+    final formattedList = mergedNames.map(jsonEncode).join(', ');
+    updatedLines[existingLineIndex] =
+        'project_doc_fallback_filenames = [$formattedList]$trailingComment';
+  } else {
+    final formattedList = codexFallbackFilenames.map(jsonEncode).join(', ');
+    final entryLine = 'project_doc_fallback_filenames = [$formattedList]';
+
+    var insertIndex = firstTableIndex;
+    while (insertIndex > 0 && updatedLines[insertIndex - 1].trim().isEmpty) {
+      insertIndex--;
+    }
+
+    final needsBlankBeforeTable =
+        firstTableIndex < updatedLines.length && insertIndex == firstTableIndex;
+    updatedLines.insert(insertIndex, entryLine);
+    if (needsBlankBeforeTable) {
+      updatedLines.insert(insertIndex + 1, '');
+    }
+  }
+
+  final updatedContent = '${updatedLines.join('\n')}\n';
+  if (updatedContent == currentContent) return;
+
+  final backupPath = '$configPath$backupSuffix';
+  if (configFile.existsSync() && !File(backupPath).existsSync()) {
+    configFile.copySync(backupPath);
+    report('backed up', '$configPath -> $backupPath');
+  }
+
+  configFile.parent.createSync(recursive: true);
+  configFile.writeAsStringSync(updatedContent);
+  report('updated', configPath);
 }
 
 /// Points git at `.githooks/`, whose hooks re-run this installer after every

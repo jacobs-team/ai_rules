@@ -18,7 +18,7 @@ Everything the agents read is generated from those by `tool/install.dart`. Never
 | `skills/<name>/` | The approved skills, manual only. See `skills/README.md` |
 | `skills/CANDIDATES.md` | Approval log. Nothing is added without your approval |
 | `PASTE.md` | Short paste block for chat apps that can't read files |
-| `settings/*.json` | Keys merged into tools' own settings (commit attribution off, the `superpowers` plugin off) |
+| `settings/*.json` | Keys merged into tools' own settings (commit attribution off, the `superpowers` plugin off, repo rule fallback filenames) |
 | `tool/install.dart` | Installs everything into each agent's global locations |
 | `.githooks/` | Re-run the installer after every commit, pull and rebase |
 | `.github/workflows/agent-format-check.yml` | Twice-monthly check of each vendor's docs for format changes |
@@ -78,6 +78,8 @@ Settings it merges (every other key is kept, and the original is backed up once 
 
 - `~/.claude/settings.json`: `attribution` set to empty, so no co-author or "Generated with" lines. It also turns off the `superpowers` plugin, whose start-up hook loads a full skill and tells the model to use skills on its own.
 - `~/.copilot/settings.json`: `includeCoAuthoredBy: false`.
+- `~/.gemini/settings.json`: `context.fileName` set to `["GEMINI.md", "AGENTS.md", "CLAUDE.md"]` so Gemini CLI loads any repo's instruction file.
+- `~/.codex/config.toml`: top-level `project_doc_fallback_filenames` includes `CLAUDE.md` and `GEMINI.md` so Codex falls back to them in repos without `AGENTS.md`.
 
 ### Keeping skills out of context
 

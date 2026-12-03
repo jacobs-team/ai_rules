@@ -1,6 +1,9 @@
 # Master Instructions
 
-These rules apply to every task in every repo and every tool. A repo's own AGENTS.md/CLAUDE.md adds project specifics on top. A project's own instructions always override these global ones.
+These rules apply to every task in every repo and every tool. A repo's own instructions add project specifics on top and always override these global ones.
+
+## Repo rules
+- Before acting in a repository, check the workspace root for `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md`. If any exist and were not already loaded into your context, read them first and follow them.
 
 ## Language docs (conditional)
 - If the task touches Dart or Flutter (`*.dart`, `pubspec.yaml`, `analysis_options.yaml`, or `fvm`/`flutter`/`dart`/`melos` commands), read `~/.ai_rules/languages/flutter-dart.md` before acting and follow it. `~/.ai_rules` is the installed copy of this repo, kept there by the installer on every machine (on Windows `~` is `%USERPROFILE%`). If that folder is missing, use the `languages/` folder in the same repo as this file.
