@@ -5,6 +5,7 @@
 | File | Applies when |
 |---|---|
 | `flutter-dart.md` | `*.dart`, `pubspec.yaml`, `analysis_options.yaml`, or fvm/flutter/dart/melos commands |
+| `java.md` | `*.java`, `pom.xml`, or mvn/mvnw/java/javac commands |
 
 ## Adding a language (e.g. `python.md`)
 1. Create `languages/<lang>.md` with no frontmatter; the installer adds each tool's glob frontmatter.

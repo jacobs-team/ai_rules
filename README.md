@@ -7,14 +7,14 @@ One repo of rules and skills for every AI coding agent, on every machine, in eve
 There are only two places to edit:
 
 - **General rule** (any language or tool): `AGENTS.md`.
-- **Flutter/Dart rule**: `languages/flutter-dart.md`. New languages: see `languages/README.md`.
+- **Language rules**: `languages/flutter-dart.md`, `languages/java.md`. New languages: see `languages/README.md`.
 
 Everything the agents read is generated from those by `tool/install.dart`. Never edit the installed copies; they carry an `ai_rules:generated` notice and are overwritten on every run.
 
 | Path | What it is |
 |---|---|
 | `AGENTS.md` | **The master.** Every agent loads it in every project |
-| `languages/flutter-dart.md` | Loaded only for Dart/Flutter work (path globs, or the rule in `AGENTS.md`) |
+| `languages/*.md` | Loaded only for matching language work (path globs, or the rule in `AGENTS.md`) |
 | `skills/<name>/` | The approved skills, manual only. See `skills/README.md` |
 | `skills/CANDIDATES.md` | Approval log. Nothing is added without your approval |
 | `PASTE.md` | Short paste block for chat apps that can't read files |

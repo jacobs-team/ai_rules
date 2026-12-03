@@ -49,6 +49,11 @@ const languageDocs = [
         'Dart/Flutter rules. Apply only when the task involves Dart or Flutter.',
     globs: ['**/*.dart', '**/pubspec.yaml', '**/analysis_options.yaml'],
   ),
+  LanguageDoc(
+    fileName: 'java.md',
+    description: 'Java rules. Apply only when the task involves Java.',
+    globs: ['**/*.java', '**/pom.xml'],
+  ),
 ];
 
 /// Skill folders the agents scan, relative to the home folder.

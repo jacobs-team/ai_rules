@@ -7,6 +7,7 @@ These rules apply to every task in every repo and every tool. A repo's own instr
 
 ## Language docs (conditional)
 - If the task touches Dart or Flutter (`*.dart`, `pubspec.yaml`, `analysis_options.yaml`, or `fvm`/`flutter`/`dart`/`melos` commands), read `~/.ai_rules/languages/flutter-dart.md` before acting and follow it. `~/.ai_rules` is the installed copy of this repo, kept there by the installer on every machine (on Windows `~` is `%USERPROFILE%`). If that folder is missing, use the `languages/` folder in the same repo as this file.
+- If the task touches Java (`*.java`, `pom.xml`, or `mvn`/`mvnw`/`java`/`javac` commands), read `~/.ai_rules/languages/java.md` before acting and follow it.
 - Otherwise do not open or apply any file in `~/.ai_rules/languages/`. Ignore them.
 - New languages follow the same pattern. `languages/README.md` is the index.
 
