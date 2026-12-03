@@ -1,6 +1,6 @@
 # Master Instructions
 
-These rules apply to every task in every repo and every tool. A repo's own instructions add project specifics on top and always override these global ones.
+These rules apply to every task in every repo and every tool. A repo's own instructions add project specifics on top and always override these global ones. If you have a strong reason to go against any rule in place, ask me first (using the question prompt when available) and explain why before deviating.
 
 ## Repo rules
 - Before acting in a repository, check the workspace root for `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md`. If any exist and were not already loaded into your context, read them first and follow them.
