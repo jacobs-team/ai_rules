@@ -82,7 +82,7 @@ These rules apply to every task in every repo and every tool. A repo's own instr
 - Express decisions as a `switch` on the caller's intent with visible fallback chains. Avoid negations and implicit conditions.
 - Use full, specific names: a `MealOfTheDay` field is `mealOfTheDay`, not `meal`. Never use the word "resolve" (resolve, resolved, resolver, resolution) in names or docs.
 - No premature optimization or generalization. Reuse an existing method, event, or abstraction when it covers the case. No interface for a class with one implementation.
-- Inline by default. Don't extract a single-caller function unless it clearly reads better. Passing context objects into private helpers is a smell. Extraction is my call.
+- Inline by default. Don't extract a single-caller function unless it clearly reads better. Passing context objects into private helpers is a smell.
 - Wrap third-party SDKs in your own repository or service that maps to domain types, so SDK types never leak into UI or state code, unless the wrapper would be a pure 1:1 pass-through. When a flow spans two SDKs, wrap each and orchestrate from a higher-level repository.
 - Don't pass styling into reusable components. Styling belongs at the call site and formatting belongs on the model.
 - Prefer plain loops to dense nested collection expressions. Don't filter data defensively.
