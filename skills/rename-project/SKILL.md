@@ -31,7 +31,7 @@ Also record the old values for the find/replace sweep: the package `flutter_temp
 
    ```
    fvm flutter pub get
-   fvm dart run build_runner build --delete-conflicting-outputs
+   fvm dart run build_runner build
    fvm flutter gen-l10n
    ```
 

@@ -64,7 +64,7 @@ Transitive bumps need no migration unless the analyzer reports errors from them.
 
 Backend packages in the workspace (e.g. `dart_frog`, `drift`, `supabase`, JWT/bcrypt) follow the same changelog-driven process. If `drift` changed, check schema and migration API changes carefully: migration code must still compile.
 
-If codegen packages changed (`freezed`, `json_serializable`, `injectable_generator`, `build_runner`, `flutter_gen_runner`, `drift_dev`, `dart_mappable_builder`, ...), regenerate everywhere: the repo's melos script (e.g. `melos run build`/`generate`) or `fvm dart run build_runner build --delete-conflicting-outputs` in each package that has codegen.
+If codegen packages changed (`freezed`, `json_serializable`, `injectable_generator`, `build_runner`, `flutter_gen_runner`, `drift_dev`, `dart_mappable_builder`, ...), regenerate everywhere: the repo's melos script (e.g. `melos run build`/`generate`) or `fvm dart run build_runner build` in each package that has codegen.
 
 ## Step 6: Bring the native projects up to date
 
