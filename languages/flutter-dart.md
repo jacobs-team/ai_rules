@@ -10,7 +10,6 @@
 - Run `pub get` before `dart format` in a fresh checkout so the formatter uses the package's language version.
 - Never read or edit generated files (`*.g.dart`, `*.freezed.dart`, `*.mapper.dart`, `*.gr.dart`, `*.config.dart`, `*.pb*.dart`, `*.gen.dart`). Read the source and regenerate.
 - The `build_runner` watcher (freezed, json_serializable, injectable) should always be running. If it isn't, ask me to start it. If you're working unsupervised and it has died, run it yourself.
-- Never run the app. See `AGENTS.md`.
 
 ## Language
 - Use Dart 3: exhaustive `switch` expressions, sealed classes, records, patterns, and dot-shorthand enum cases (`.venue`).
