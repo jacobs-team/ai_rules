@@ -28,7 +28,7 @@ These rules apply to every task in every repo and every tool. A repo's own instr
   - the files it may create or edit, and what is off-limits
   - the rules that apply, restated in the brief
   - the reply format: a short summary, the files changed, and the commands run with their output
-- Agents never run generators or watchers, or create more agents. Reviewers and searchers get read-only tools.
+- Reviewers and searchers get read-only tools.
 - Fork when the task needs this conversation's context. Use a fresh agent when the point is that it hasn't seen it (review).
 - Reviewer briefs check the work against its spec, report correctness gaps only.
 - To continue an agent's work, message that same agent instead of starting a new one. Wait for its completion notice, and never report results before it returns.
