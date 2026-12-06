@@ -63,9 +63,8 @@ These rules apply to every task in every repo and every tool. A repo's own instr
 - **Auto / bypass-permissions mode**: `sed`, find/replace, and scripted bulk edits are fine.
 
 ## Testing
-- Don't write tests unless I ask. Write testable code by default.
-- Existing tests are fine to move around and work with, but never create tests while working on another task.
-- When I do ask: assert behavior (inputs → outcomes), never constructor, dispose, or delegation tests. Test behavior only in the component that owns it. Put default success stubs in `setUp` and override per test only when behavior diverges. Never assert on hardcoded UI strings; locate by type, key, icon, or predicate. Rerun only the touched or previously failing test files.
+- Follow the project's own testing standards. If it has no tests, write none. If it has tests, follow their pattern. Write testable code by default.
+- When writing tests: assert behavior (inputs → outcomes), never constructor, dispose, or delegation tests. Test behavior only in the component that owns it. Put default success stubs in `setUp` and override per test only when behavior diverges. Never assert on hardcoded UI strings; locate by type, key, icon, or predicate. Rerun only the touched or previously failing test files.
 
 ## Git
 - Never stage, commit, or push unless I directly ask for something that needs it ("commit this", "push it", "open a PR"). Otherwise tell me what changed.

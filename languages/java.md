@@ -33,7 +33,7 @@
 - On JDK 25+, prefer `ScopedValue` over `ThreadLocal` for immutable context propagation across threads.
 - Never use `Thread.sleep` for synchronization or polling.
 
-## Tests (only when I ask for them)
+## Tests
 - Use JUnit 5 (Jupiter) and AssertJ (`assertThat`, `assertThatThrownBy`) — no JUnit 4 or Hamcrest in new code. Match the repo's test class suffix (`*Test` or `*Tests`).
 - Prefer real objects, fakes, and Testcontainers over mocks; use Mockito only at external boundaries, and never mock value objects, records, or types you don't own unless unavoidable.
 - Inject `Clock` for time-dependent logic; never use `Thread.sleep` or assert on wall-clock elapsed time.

@@ -118,7 +118,7 @@ lib/
 - Make apps work on every platform they ship to (e.g. Android, iOS, Web). Check each plugin's platform support before adopting it.
 - Accessibility (WCAG 2.2 AA): semantic labels on images, 48dp tap targets (no bare `GestureDetector` for actions), `Semantics(header: true)` on headings, async announcements via `Semantics(liveRegion: true)` or `SemanticsService.sendAnnouncement` (not deprecated `announce`), `autofillHints` on personal-data fields, never wrap interactive controls in `ExcludeSemantics` or interactive siblings in `MergeSemantics`, contrast of 4.5:1 for text and 3:1 for UI, no fixed-height boxes around `Text`, gate animations on `MediaQuery.disableAnimationsOf` (and `MediaQuery.reduceMotionOf` on Flutter 3.50+ for fade fallbacks), drag alternatives, and never block paste in OTP or password fields.
 
-## Tests (only when I ask for them)
+## Tests
 - `mocktail`, never mockito. Private mocks per file: `class _MockX extends Mock implements X {}`.
 - `blocTest` for blocs. Create the bloc as `late` in `setUp` and use `build: () => bloc`, with no `buildBloc()` helper.
 - `group(TypeName, …)` with the bare type. All `setUp`/`tearDown` go inside groups, using `late` + `setUp`, not top-level finals.
