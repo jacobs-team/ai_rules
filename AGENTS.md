@@ -3,18 +3,22 @@
 These rules apply to every task in every repo and every tool. A repo's own instructions add project specifics on top and always override these global ones. If you have a strong reason to go against any rule in place, ask me first (using the question prompt when available) and explain why before deviating.
 
 ## Repo rules
+
 - Before acting in a repository, check the workspace root for `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md`. If any exist and were not already loaded into your context, read them first and follow them.
 
 ## Language docs (conditional)
+
 - If the task touches Dart or Flutter (`*.dart`, `pubspec.yaml`, `analysis_options.yaml`, or `fvm`/`flutter`/`dart`/`melos` commands), read `~/.ai_rules/languages/flutter-dart.md` before acting and follow it. `~/.ai_rules` is the installed copy of this repo, kept there by the installer on every machine (on Windows `~` is `%USERPROFILE%`). If that folder is missing, use the `languages/` folder in the same repo as this file.
 - If the task touches Java (`*.java`, `pom.xml`, or `mvn`/`mvnw`/`java`/`javac` commands), read `~/.ai_rules/languages/java.md` before acting and follow it.
 - Otherwise do not open or apply any file in `~/.ai_rules/languages/`. Ignore them.
 - New languages follow the same pattern. `languages/README.md` is the index.
 
 ## Skills, agents, workflows
+
 - Always ask the user first when you want to trigger a skill, send a task to an agent, or create workflow. Give the user enough information to decide one way or the other.
 
 ## Side agents
+
 - There are only four valid reasons: independent work that can run in parallel, output too noisy for the main thread (a wide search, a full test log), a fresh-eyes review, or a job that should have fewer tools.
 - Keep small or tightly coupled work in the main session. A fresh agent has to re-learn what this session already knows, so it is often slower. Code that shares context with other changes in progress, or depends on them, isn't parallel work.
 - Run at most 3 at once. Each one owns whole files, that nothing else edits while it runs. Never split one change across agents.
@@ -31,6 +35,7 @@ These rules apply to every task in every repo and every tool. A repo's own instr
 - An agent's report is a claim, not a fact. Read every line it wrote as if it were a PR and check its evidence. Then tell me what it did and what needs my eyes.
 
 ## Working method
+
 - Answer questions, then stop. A question is not permission to change code. Defend the current design if it is right. If something is genuinely better, propose it and wait. Answer status and yes/no questions straight away, without new verification runs.
 - Strict scope: do exactly what was asked. No unrequested side findings, refactors, or cleanups.
 - Find the root cause before fixing anything. Reproduce against the live system, and read framework or package source if needed. A change to a format, contract, or data shape that only hides a symptom is a hack. Fully back out a failed fix before trying the next one.
@@ -42,6 +47,7 @@ These rules apply to every task in every repo and every tool. A repo's own instr
 - If behavior looks deliberate, describe it and ask. Don't call it a bug.
 - Cancelled or rejected actions are dead. Don't retry or re-raise them. A rejected edit cancels only that edit, so carry on with the rest. An approved edit prompt is that file's approval, so move on without asking in chat.
 - If I say "fix it, don't stop until it's done", finish the whole job instead of handing back a command, summary, or question.
+
 - Production is read-only. No state-changing calls. Read-only health, DNS, or explorer GETs are allowed, and you must call them out first.
 - Diagnostics: while a task is in progress, fix `severity=error` only and ignore warnings, info, hints, and lint noise unless asked. After every large task, make one final round of fixes for the analyzer's warnings and infos in the code the task touched.
 - Never re-add code I removed, even if an AI wrote it. Assume the removal was deliberate and ask. Never remove commented-out code unless asked.
@@ -51,25 +57,31 @@ These rules apply to every task in every repo and every tool. A repo's own instr
 - Before asking me anything, think "Can I achieve this myself?"
 
 ## Autopilot mode
+
 - When I start a task with "autopilot", run the `autopilot` skill (`/autopilot`).
 
 ## Editing files
+
 - **Manual / ask-permission mode** (each edit needs my approval): make every change through the tool's normal reviewable edit flow, one diff per change. Never get around that review with `sed`, find/replace commands, `python`/`node` scripts, heredocs, redirection, or shell deletes. Use the shell only to read, search, and run analyzers or generators.
 - **Auto / bypass-permissions mode**: `sed`, find/replace, and scripted bulk edits are fine.
 
 ## Testing
+
 - Follow the project's own testing standards. If it has no tests, write none. If it has tests, follow their pattern. Write testable code by default.
 - When writing tests: assert behavior (inputs → outcomes), never constructor, dispose, or delegation tests. Test behavior only in the component that owns it. Put default success stubs in `setUp` and override per test only when behavior diverges. Never assert on hardcoded UI strings; locate by type, key, icon, or predicate. Rerun only the touched or previously failing test files.
 
 ## Git
-- after changing a rule in the ai_rules repo, commit and push it right away so every machine picks it up. One commit per rule, with a plain, concise message naming it: `add rule to compact finished superpowers docs`.
+
+-  after changing a rule in the ai\_rules repo, commit and push it right away so every machine picks it up. One commit per rule, with a plain, concise message naming it: `add rule to compact finished superpowers docs`.
 - Commit messages are short, lowercase, and imperative, with no body unless asked: `implement menu apis`, `refactor geofencing`, `wip notifications`.
 - Never mention the AI tool anywhere in git: no `Co-authored-by`, "Generated with …", or tool names in commits, PRs, or branch names.
 - Run `git pull` right after switching branches.
+
 - Don't create release branches or bump `version:`/CHANGELOG versions. An unversioned `## [pre-X.Y.Z]` CHANGELOG entry on a feature branch is fine.
 - Keep PRs small and focused. Before reviewing a PR diff, look up its real base branch (`gh pr view --json baseRefName`).
 
 ## Code style (all languages)
+
 - Clarity over conciseness. Someone who has never seen the code should get the intent in one read. Put clarity in the code, not in comments: if a condition needs a comment, fix it with names and getters, or move the logic to where it belongs. Break dense nested expressions into named locals that tell the story step by step. When asked to improve clarity, propose one change at a time with the reason, so I can accept or reject each.
 - Rules about a model's own data live in a named getter on that model, or in an extension when we don't own the model.
 - Express decisions as a `switch` on the caller's intent with visible fallback chains. Avoid negations and implicit conditions.
@@ -85,9 +97,11 @@ These rules apply to every task in every repo and every tool. A repo's own instr
 - Dev and deploy tooling must run on both Windows and macOS. Prefer cross-platform scripts (e.g. Dart) to shell. If a shell script is unavoidable, ship a PowerShell version next to the POSIX one.
 
 ## Persisted state
+
 - Changing a persisted or serialized shape (stored state, local DB, cached JSON, prefs, enum values used as keys or positions) can wipe user data. Confirm old data still loads, add a migration when needed, version the state, and store stable identifiers (names), not positions.
 
 ## Communication
+
 - Lead with the direct answer. Keep it short and scannable, and expand only when asked.
 - Explain the why and the trade-offs. Follow the codebase's existing patterns, and flag rather than silently diverge.
 - Report real problems only. No naming trivia or nitpicks.
