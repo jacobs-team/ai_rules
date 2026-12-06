@@ -9,7 +9,6 @@
 - Lint with `very_good_analysis` (and `package:bloc_lint/recommended.yaml` in Bloc projects). No `// ignore:` without a justifying comment. Fix only errors while a task is in progress; after a large task, a final round fixes the warnings and infos it left (see `AGENTS.md`).
 - Run `pub get` before `dart format` in a fresh checkout so the formatter uses the package's language version.
 - Never read or edit generated files (`*.g.dart`, `*.freezed.dart`, `*.mapper.dart`, `*.gr.dart`, `*.config.dart`, `*.pb*.dart`, `*.gen.dart`). Read the source and regenerate.
-- The `build_runner` watcher (freezed, json_serializable, injectable) should always be running. If it isn't, ask me to start it. If you're working unsupervised and it has died, run it yourself.
 
 ## Language
 - Use Dart 3: exhaustive `switch` expressions, sealed classes, records, patterns, and dot-shorthand enum cases (`.venue`).
