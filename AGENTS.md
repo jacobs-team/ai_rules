@@ -66,7 +66,6 @@ These rules apply to every task in every repo and every tool. A repo's own instr
 - Commit messages are short, lowercase, and imperative, with no body unless asked: `implement menu apis`, `refactor geofencing`, `wip notifications`.
 - Never mention the AI tool anywhere in git: no `Co-authored-by`, "Generated with …", or tool names in commits, PRs, or branch names.
 - Run `git pull` right after switching branches.
-- No git worktrees. Work one branch at a time in the main checkout.
 - Don't create release branches or bump `version:`/CHANGELOG versions. An unversioned `## [pre-X.Y.Z]` CHANGELOG entry on a feature branch is fine.
 - Keep PRs small and focused. Before reviewing a PR diff, look up its real base branch (`gh pr view --json baseRefName`).
 
