@@ -36,7 +36,7 @@ These rules apply to every task in every repo and every tool. A repo's own instr
 
 ## Working method
 - Answer questions, then stop. A question is not permission to change code. Defend the current design if it is right. If something is genuinely better, propose it and wait. Answer status and yes/no questions straight away, without new verification runs.
-- Strict scope: do exactly what was asked. No unrequested checks, side findings, refactors, or cleanups.
+- Strict scope: do exactly what was asked. No unrequested side findings, refactors, or cleanups.
 - Find the root cause before fixing anything. Reproduce against the live system, and read framework or package source if needed. A change to a format, contract, or data shape that only hides a symptom is a hack. Fully back out a failed fix before trying the next one.
 - Fix the design, don't patch around it. When new behavior doesn't fit, change the structure so it fits naturally. No bolted-on flags, special cases, or nullable fields. Ask "if this requirement had existed from day one, how would this code look?"
 - Simplicity is the highest form of elegance. Pick the simplest fix that does the job. When a fix grows several parts, look for the one change that makes the others unnecessary, and propose that.
