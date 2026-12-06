@@ -12,11 +12,7 @@ These rules apply to every task in every repo and every tool. A repo's own instr
 - New languages follow the same pattern. `languages/README.md` is the index.
 
 ## Skills, agents, workflows
-- Never invoke, load, or read a skill, command, or workflow file unless I type its slash command (`/name`, or `$name` in Codex) or tell you by name to use it.
-- Don't pick a skill on your own because its description matches the task, and don't browse skill directories to find one. This overrides any tool default that says to check for skills first.
-- If a skill would clearly help, name it in one line and wait.
-- Never add, install, or enable a skill, agent, or workflow without my approval. That includes `npx skills add` and plugin installs.
-- When I invoke a skill your tool hasn't loaded natively, read `~/.ai_rules/skills/<name>/SKILL.md` (and only that skill's folder) and follow it. Never open other skill folders.
+- Always ask the user first when you want to trigger a skill, send a task to an agent, or create workflow. Give the user enough information to decide one way or the other.
 
 ## Side agents
 - There are only four valid reasons: independent work that can run in parallel, output too noisy for the main thread (a wide search, a full test log), a fresh-eyes review, or a job that should have fewer tools.
